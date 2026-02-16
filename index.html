@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    /* === NAV === */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #8B5CF6; }
+
+    .nav-cta {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 24px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: #8B5CF6; }
+
+    /* === HERO === */
+    .hero {
+      padding-top: 80px;
+      background: #fff;
+    }
+
+    .hero video {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      display: block;
+      object-fit: cover;
+      background: #fff;
+      margin-bottom: 40px;
+    }
+
+    .hero-text {
+      padding: 0 60px 80px;
+      max-width: 1100px;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta span {
+      margin-right: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 650px;
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #666;
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    /* === CTA === */
+    .cta-section {
+      padding: 120px 60px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      background: #8B5CF6;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-left h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .footer-left p {
+      font-size: 14px;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    .footer-left a {
+      color: #8B5CF6;
+      text-decoration: none;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-right input {
+      padding: 12px 20px;
+      border-radius: 24px;
+      border: 1px solid #333;
+      background: transparent;
+      color: #fff;
+      font-size: 14px;
+      width: 240px;
+      outline: none;
+    }
+
+    .footer-right input::placeholder { color: #666; }
+
+    .footer-right button {
+      padding: 12px 24px;
+      border-radius: 24px;
+      border: 2px solid #EC4899;
+      background: transparent;
+      color: #EC4899;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .footer-right button:hover {
+      background: #EC4899;
+      color: #fff;
+    }
+
+    .footer-bottom {
+      width: 100%;
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #333;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero-text { padding: 0 24px 60px; }
+      .cta-section { padding: 60px 24px; }
+      footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+      .footer-right { flex-direction: column; width: 100%; }
+      .footer-right input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">oninova</div>
+    <ul class="nav-links">
+      <li><a href="#">SERVICES</a></li>
+      <li><a href="#">WORK</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">CONTACT US</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <video autoplay muted playsinline id="heroVideo" style="cursor:pointer">
+      <source src="hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-text">
+      <div class="hero-meta">
+        <span>26 January 2025</span>
+        <span>| Brand Identity</span>
+      </div>
+      <h1>Brand Identity of YouGo eSim</h1>
+      <p>EduNova Group is the No. 1 Telecom provider in NorthMacedonia and our long-time customer. For the twentieth anniversary of the company, we have developed the identity and design of media for the event.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <h2>Let's Build Something Great</h2>
+    <p>Ready to start your next project? Get in touch and let's make it happen.</p>
+    <a href="mailto:contact@oninova.net" class="cta-btn">Get In Touch</a>
+  </section>
+
+<!-- footer removed -->
+
+  <script>
+    const v = document.getElementById('heroVideo');
+    v.addEventListener('click', () => { v.currentTime = 0; v.play(); });
+  </script>
+</body>
+</html>
